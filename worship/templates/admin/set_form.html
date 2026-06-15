@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}{{ "Edit" if song_set else "New" }} set{% endblock %}
+{% block content %}
+<div class="page-heading"><h1>{{ "Edit set" if song_set else "New set" }}</h1>{% if song_set and not song_set.archived %}<a class="button secondary" href="{{ url_for('public.set_view', slug=song_set.slug) }}">Public view</a>{% endif %}</div>
+<form method="post" class="card stack" id="set-details-form">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>Set name <input name="name" value="{{ song_set.name if song_set else '' }}" required autofocus></label>
+  <label>Service date <input type="date" name="service_date" value="{{ song_set.service_date.isoformat() if song_set and song_set.service_date else '' }}"></label>
+  {% if not song_set %}<button>Create set</button>{% endif %}
+</form>
+{% if song_set %}
+<section class="card">
+  <h2>Songs</h2>
+  <form method="post" action="{{ url_for('admin.set_add_song', set_id=song_set.id) }}" class="add-song">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <select name="song_id" required><option value="">Choose a song...</option>{% for song in songs %}<option value="{{ song.id }}">{{ song.title }}</option>{% endfor %}</select>
+    <button>Add song</button>
+  </form>
+  <ol id="set-songs" data-reorder-url="{{ url_for('admin.set_reorder', set_id=song_set.id) }}">
+  {% for entry in song_set.entries %}
+    <li draggable="true" data-entry-id="{{ entry.id }}"><span class="drag" aria-label="Drag to reorder">☰</span><strong>{{ entry.song.title }}</strong>
+      <form method="post" action="{{ url_for('admin.set_remove_song', set_id=song_set.id, entry_id=entry.id) }}" class="inline">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="link-button danger-text">Remove</button>
+      </form>
+    </li>
+  {% else %}<li class="empty">Add songs using the menu above.</li>{% endfor %}
+  </ol>
+</section>
+<div class="actions"><button form="set-details-form">Save set</button></div>
+<form method="post" action="{{ url_for('admin.set_archive', set_id=song_set.id) }}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="secondary">{{ "Restore" if song_set.archived else "Archive" }} set</button>
+</form>
+{% endif %}
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='set-editor.js') }}"></script>{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Songs{% endblock %}
+{% block content %}
+<div class="page-heading"><h1>Songs</h1><a class="button" href="{{ url_for('admin.song_new') }}">Add song</a></div>
+<form class="search"><input name="q" value="{{ query }}" placeholder="Search titles"><button>Search</button></form>
+<section class="card list">
+{% for song in songs %}
+  <div class="list-row"><a href="{{ url_for('admin.song_edit', song_id=song.id) }}">{{ song.title }}</a><span>{{ song.lyrics[:70]|replace('\n', ' ') }}</span></div>
+{% else %}<p>No songs found.</p>{% endfor %}
+</section>
+{% endblock %}
+

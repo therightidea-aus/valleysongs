@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title></title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='display.css') }}">
+</head>
+<body>
+  <main class="public-sets">
+    <div class="public-set-list">
+      {% for song_set in sets %}
+        <a href="{{ url_for('public.set_view', slug=song_set.slug) }}">
+          <strong>{{ song_set.name }}</strong>
+          <span>
+            {% if song_set.service_date %}{{ song_set.service_date.strftime('%d %b %Y') }} · {% endif %}
+            {{ song_set.entries|length }} songs
+          </span>
+        </a>
+      {% else %}
+        <p class="prompt">There are no active sets.</p>
+      {% endfor %}
+    </div>
+    <nav class="public-links">
+      <a href="{{ url_for('public.song_viewer') }}">Choose a song</a>
+    </nav>
+  </main>
+</body>
+</html>

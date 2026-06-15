@@ -1,0 +1,7 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{{ song_set.name }}</title><link rel="stylesheet" href="{{ url_for('static', filename='display.css') }}"></head>
+<body><main class="set-display">
+{% for entry in song_set.entries %}<article><h1>{{ entry.song.title }}</h1><div class="lyrics">{{ entry.song.lyrics }}</div></article>{% else %}<p>This set has no songs yet.</p>{% endfor %}
+</main></body></html>
+

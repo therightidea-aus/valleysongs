@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="page-heading"><h1>Dashboard</h1></div>
+<div class="stats">
+  <a class="card stat" href="{{ url_for('admin.songs') }}"><strong>{{ song_count }}</strong><span>Songs</span></a>
+  <a class="card stat" href="{{ url_for('admin.sets') }}"><strong>{{ active_set_count }}</strong><span>Active sets</span></a>
+</div>
+<section class="card">
+  <div class="page-heading"><h2>Recent sets</h2><a class="button" href="{{ url_for('admin.set_new') }}">New set</a></div>
+  {% for song_set in recent_sets %}
+    <p><a href="{{ url_for('admin.set_edit', set_id=song_set.id) }}">{{ song_set.name }}</a>{% if song_set.service_date %} · {{ song_set.service_date.strftime('%d %b %Y') }}{% endif %}</p>
+  {% else %}<p>No sets yet.</p>{% endfor %}
+</section>
+{% endblock %}
+

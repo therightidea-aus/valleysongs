@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Sets{% endblock %}
+{% block content %}
+<div class="page-heading"><h1>{{ "Archived" if show_archived else "Active" }} sets</h1><a class="button" href="{{ url_for('admin.set_new') }}">New set</a></div>
+<p><a href="{{ url_for('admin.sets', archived=0 if show_archived else 1) }}">Show {{ "active" if show_archived else "archived" }} sets</a></p>
+<section class="card list">
+{% for song_set in sets %}
+  <div class="list-row"><a href="{{ url_for('admin.set_edit', set_id=song_set.id) }}">{{ song_set.name }}</a><span>{{ song_set.service_date or "No date" }} · {{ song_set.entries|length }} songs{% if not song_set.archived %} · <a href="{{ url_for('public.set_view', slug=song_set.slug) }}">Public view</a>{% endif %}</span></div>
+{% else %}<p>No sets here.</p>{% endfor %}
+</section>
+{% endblock %}

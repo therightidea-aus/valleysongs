@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Song viewer</title><link rel="stylesheet" href="{{ url_for('static', filename='display.css') }}"></head>
+<body>
+  <header class="viewer-controls">
+    <select id="song-select"><option value="">Select a song...</option>{% for song in songs %}<option value="{{ song.id }}">{{ song.title }}</option>{% endfor %}</select>
+    <a href="{{ url_for('public.sets') }}">Sets</a>
+    <a href="{{ url_for('auth.login') }}">Manage</a>
+  </header>
+  <main id="song-panel" class="lyrics-panel"><p class="prompt">Choose a song from the menu above.</p></main>
+  <script id="song-data" type="application/json">{{ songs|map(attribute='id')|list|tojson }}</script>
+  {% for song in songs %}<template id="song-{{ song.id }}"><article><h1>{{ song.title }}</h1><div class="lyrics">{{ song.lyrics }}</div></article></template>{% endfor %}
+  <script src="{{ url_for('static', filename='viewer.js') }}"></script>
+</body></html>

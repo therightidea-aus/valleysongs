@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}{{ "Edit" if song else "Add" }} song{% endblock %}
+{% block content %}
+<div class="page-heading"><h1>{{ "Edit song" if song else "Add song" }}</h1></div>
+<form method="post" class="card stack">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>Title <input name="title" value="{{ song.title if song else '' }}" required autofocus></label>
+  <label>Lyrics <textarea name="lyrics" rows="22">{{ song.lyrics if song else '' }}</textarea></label>
+  <div class="actions"><button>Save song</button><a class="button secondary" href="{{ url_for('admin.songs') }}">Cancel</a></div>
+</form>
+{% if song %}
+<form method="post" action="{{ url_for('admin.song_delete', song_id=song.id) }}" onsubmit="return confirm('Delete this song?')">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="danger">Delete song</button>
+</form>
+{% endif %}
+{% endblock %}
+
