@@ -23,5 +23,4 @@ def login():
 @bp.post("/logout")
 def logout():
     logout_user()
-    return redirect(url_for("public.song_viewer"))
-
+    return redirect(url_for("public.sets"))

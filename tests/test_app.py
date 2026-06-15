@@ -12,7 +12,7 @@ def test_admin_requires_login(client):
 
 def test_song_crud_and_public_view(auth):
     auth.post("/admin/songs/new", data={"title": "Amazing Grace", "lyrics": "Amazing grace"})
-    response = auth.get("/")
+    response = auth.get("/songs")
     assert b"Amazing Grace" in response.data
     assert b"Amazing grace" in response.data
 
@@ -64,7 +64,7 @@ def test_public_sets_index_only_shows_active_sets(app, client):
         )
         db.session.commit()
 
-    response = client.get("/sets")
+    response = client.get("/")
     assert response.status_code == 200
     assert b"Current Sunday" in response.data
     assert b"/sets/current-sunday" in response.data
@@ -72,6 +72,11 @@ def test_public_sets_index_only_shows_active_sets(app, client):
     assert b"Active song sets" not in response.data
     assert b"Manage" not in response.data
     assert b"Choose a song" in response.data
+    assert b'href="/songs"' in response.data
+
+    alias_response = client.get("/sets")
+    assert alias_response.status_code == 200
+    assert b"Current Sunday" in alias_response.data
 
 
 def test_legacy_import_preserves_sets_order_and_archive_state(app, tmp_path):

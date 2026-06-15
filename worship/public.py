@@ -6,13 +6,14 @@ from .models import Song, SongSet
 bp = Blueprint("public", __name__)
 
 
-@bp.get("/")
+@bp.get("/songs")
 def song_viewer():
     songs = Song.query.order_by(func.lower(Song.title)).all()
     return render_template("public/song_viewer.html", songs=songs)
 
 
 @bp.get("/sets")
+@bp.get("/")
 def sets():
     active_sets = SongSet.query.filter_by(archived=False).order_by(
         SongSet.service_date.desc(), SongSet.id.desc()

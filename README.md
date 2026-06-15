@@ -13,7 +13,8 @@ flask --app run.py create-admin
 flask --app run.py run
 ```
 
-Open `http://127.0.0.1:5000/` for the public song viewer or `/login` for management.
+Open `http://127.0.0.1:5000/` for the public active-sets page, `/songs` for the
+individual song chooser, or `/login` for management.
 
 ## Legacy database import
 

@@ -9,10 +9,10 @@
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="{{ url_for('admin.dashboard') if current_user.is_authenticated else url_for('public.song_viewer') }}">Valley Songs</a>
+    <a class="brand" href="{{ url_for('admin.dashboard') if current_user.is_authenticated else url_for('public.sets') }}">Valley Songs</a>
     <nav>
       {% if current_user.is_authenticated %}
-        <a class="nav-public" href="{{ url_for('public.song_viewer') }}">Public viewer</a>
+        <a class="nav-public" href="{{ url_for('public.sets') }}">Public viewer</a>
         <a href="{{ url_for('admin.songs') }}">Songs</a>
         <a href="{{ url_for('admin.sets') }}">Sets</a>
         <form action="{{ url_for('auth.logout') }}" method="post" class="inline">
@@ -20,7 +20,7 @@
           <button class="link-button">Log out</button>
         </form>
       {% else %}
-        <a href="{{ url_for('public.song_viewer') }}">Public viewer</a>
+        <a href="{{ url_for('public.sets') }}">Public viewer</a>
         <a href="{{ url_for('auth.login') }}">Log in</a>
       {% endif %}
     </nav>
